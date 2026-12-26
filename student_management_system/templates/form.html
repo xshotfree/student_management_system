@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set editing = student is not none %}
+{% block title %}{{ 'Edit' if editing else 'Add' }} Student | Student Management System{% endblock %}
+{% block content %}
+<section class="form-heading">
+    <p class="eyebrow">STUDENT RECORD</p>
+    <h1>{{ 'Edit Student Details' if editing else 'Add a New Student' }}</h1>
+    <p class="muted">Enter the details in the fields below.</p>
+</section>
+<section class="panel form-panel">
+    <form method="POST">
+        <div class="form-grid">
+            <label>Roll Number
+                <input name="roll_no" required value="{{ student.roll_no if editing else '' }}" placeholder="e.g. STU101">
+            </label>
+            <label>Student Name
+                <input name="name" required value="{{ student.name if editing else '' }}" placeholder="Enter full name">
+            </label>
+            <label>Email Address
+                <input type="email" name="email" required value="{{ student.email if editing else '' }}" placeholder="student@example.com">
+            </label>
+            <label>Department
+                <input name="department" required value="{{ student.department if editing else '' }}" placeholder="e.g. Computer Science">
+            </label>
+            <label>Year of Study
+                <select name="year" required>
+                    <option value="">Select year</option>
+                    {% for year in ['First Year', 'Second Year', 'Third Year', 'Fourth Year'] %}
+                    <option value="{{ year }}" {% if editing and student.year == year %}selected{% endif %}>{{ year }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+        <div class="form-actions">
+            <button class="button primary" type="submit">{{ 'Save Changes' if editing else 'Add Student' }}</button>
+            <a class="button secondary" href="{{ url_for('index') }}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

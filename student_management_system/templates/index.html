@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Student Management System{% endblock %}
+{% block content %}
+<section class="welcome">
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h1>Student Dashboard</h1>
+        <p class="muted">Manage student records from one simple place.</p>
+    </div>
+    <a class="button primary" href="{{ url_for('add_student') }}">+ Add Student</a>
+</section>
+
+<section class="stat-card">
+    <span class="stat-label">TOTAL STUDENTS</span>
+    <strong>{{ total_students }}</strong>
+    <span class="muted">Registered student records</span>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Student Records</h2>
+            <p class="muted">Search, edit or remove a record.</p>
+        </div>
+        <form class="search-form" method="GET" action="{{ url_for('index') }}">
+            <input type="text" name="search" placeholder="Search name or roll number" value="{{ search }}">
+            <button class="button secondary" type="submit">Search</button>
+            {% if search %}
+                <a class="clear-link" href="{{ url_for('index') }}">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No.</th><th>Student Name</th><th>Email</th>
+                    <th>Department</th><th>Year</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for student in students %}
+                <tr>
+                    <td>{{ student.roll_no }}</td>
+                    <td class="student-name">{{ student.name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.department }}</td>
+                    <td>{{ student.year }}</td>
+                    <td class="actions">
+                        <a class="edit-link" href="{{ url_for('edit_student', student_id=student.id) }}">Edit</a>
+                        <form method="POST" action="{{ url_for('delete_student', student_id=student.id) }}" onsubmit="return confirm('Delete this student record?');">
+                            <button class="delete-link" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="empty">
+                        No student records found. Select “Add Student” to create the first record.
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
